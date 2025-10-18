@@ -110,7 +110,10 @@ The codebase MUST adhere to these quality standards:
 ### Code Style
 - Use `async/await` over raw promises
 - Use `const` by default, `let` only when reassignment needed
-- Prefer functional programming patterns where appropriate
+- Prefer declarative over imperative programming
+  - Use array methods (`.map()`, `.filter()`, `.every()`, `.some()`, `.find()`) instead of for loops
+  - Use functional composition where appropriate
+  - Avoid mutation and side effects in loops
 - Use destructuring for cleaner object and array access
 - Use arrow functions for callbacks and short functions
 
