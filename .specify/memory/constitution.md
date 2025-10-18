@@ -1,25 +1,22 @@
 <!--
 Sync Impact Report
 ==================
-Version: 0.0.0 → 1.0.0 (Initial constitution ratification)
+Version: 1.0.0 → 1.1.0 (Add commit message standards)
 
 Modified Principles:
-- N/A (Initial version - all principles new)
+- N/A (No existing principles modified)
 
 Added Sections:
-- Core Principles (5 principles: Spec-Driven Development, Ports & Adapters Architecture, Self-Validating Models, Resilient External Communication, Test Coverage)
-- Code Quality Standards
-- Development Workflow
-- Governance
+- Code Quality Standards > Commit Messages: New subsection with conventional commit format requirements
 
 Removed Sections:
-- N/A (Initial version)
+- N/A
 
 Templates Requiring Updates:
-✅ .specify/templates/plan-template.md - Constitution Check section ready
-✅ .specify/templates/spec-template.md - Aligns with spec-driven principles
-✅ .specify/templates/tasks-template.md - Task structure supports constitution principles
-✅ CLAUDE.md - Source document for constitution (already aligned)
+✅ .specify/templates/plan-template.md - No changes required
+✅ .specify/templates/spec-template.md - No changes required
+✅ .specify/templates/tasks-template.md - No changes required
+✅ CLAUDE.md - Updated with commit message guidelines section
 
 Follow-up TODOs:
 - None
@@ -136,6 +133,16 @@ The codebase MUST adhere to these quality standards:
 - Include relevant context in log messages
 - Use consistent log format: `[Component] Message`
 
+### Commit Messages
+- Keep commit messages concise and focused
+- Use conventional commit format: `type: brief description`
+- Types: `feat`, `fix`, `docs`, `refactor`, `test`, `chore`
+- Description should be clear in under 72 characters
+- Avoid verbose explanations in the summary line
+- Use commit body for additional context if needed (optional)
+
+**Rationale**: Concise commit messages improve git log readability and make it easier to understand project history at a glance. Conventional commit format enables automated tooling and clear categorization of changes.
+
 ## Development Workflow
 
 ### Spec-Kit Workflow Steps
@@ -208,4 +215,4 @@ This constitution supersedes all other practices and documentation. All developm
 - Version number MUST be updated with each amendment
 - Ratification and amendment dates MUST be maintained
 
-**Version**: 1.0.0 | **Ratified**: 2025-10-18 | **Last Amended**: 2025-10-18
+**Version**: 1.1.0 | **Ratified**: 2025-10-18 | **Last Amended**: 2025-10-18

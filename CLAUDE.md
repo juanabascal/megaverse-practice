@@ -127,6 +127,50 @@ Future adapters (api/, graphql/, etc.) will be added as siblings to cli/.
 - Include relevant context in log messages
 - Use consistent log format: `[Component] Message`
 
+## Commit Messages
+
+Keep commit messages **concise and focused**:
+
+### Format
+
+Use **conventional commit** format:
+```
+type: brief description
+
+Optional body for additional context
+```
+
+### Types
+
+- **feat**: New feature
+- **fix**: Bug fix
+- **docs**: Documentation changes
+- **refactor**: Code refactoring (no functional changes)
+- **test**: Adding or updating tests
+- **chore**: Maintenance tasks, dependencies, tooling
+
+### Guidelines
+
+- Keep summary line **under 72 characters**
+- Start with lowercase after type
+- No period at the end of summary
+- Be specific but concise
+- Use commit body only when additional context is needed
+
+### Examples
+
+**Good**:
+```
+feat: add user authentication
+fix: resolve retry logic for API timeouts
+docs: update README with setup instructions
+```
+
+**Avoid**:
+```
+feat: implement CLI setup with TypeScript infrastructure, ESLint, Prettier, Jest testing framework, and comprehensive README with Spec-Kit integration guide
+```
+
 ## Architecture: Ports and Adapters
 
 - The system uses **Ports and Adapters** (Hexagonal Architecture)
