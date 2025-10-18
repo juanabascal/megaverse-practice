@@ -2,6 +2,39 @@
 
 This document contains architectural decisions, coding conventions, and project-specific rules for the Megaverse project.
 
+## Development Workflow: Spec-Driven Development
+
+This project uses **GitHub Spec-Kit** for spec-driven development. Start with specifications before writing code.
+
+### Spec-Kit Commands
+
+- `/speckit.specify` - Create feature specifications from natural language descriptions
+- `/speckit.clarify` - Resolve ambiguities and refine specifications
+- `/speckit.plan` - Generate implementation plans from specifications
+- `/speckit.implement` - Execute implementation based on plans
+- `/speckit.analyze` - Review and analyze specifications
+- `/speckit.checklist` - Generate validation checklists
+- `/speckit.tasks` - Create task lists from specifications
+- `/speckit.constitution` - View project constitution and principles
+
+### Workflow Steps
+
+1. **Specify**: Use `/speckit.specify <feature description>` to create a specification
+2. **Clarify**: Resolve any `[NEEDS CLARIFICATION]` markers through questions
+3. **Plan**: Generate implementation plan with technical details
+4. **Implement**: Execute the plan with code implementation
+5. **Validate**: Verify against success criteria and acceptance tests
+
+### Specification Guidelines
+
+- Specifications focus on **WHAT** and **WHY**, never **HOW**
+- Written for business stakeholders, not developers
+- No implementation details (languages, frameworks, APIs) in specs
+- All requirements must be testable and unambiguous
+- Success criteria must be measurable and technology-agnostic
+- Maximum 3 `[NEEDS CLARIFICATION]` markers per spec
+- Make informed guesses based on industry standards when details are unclear
+
 ## Project Structure
 
 ```
