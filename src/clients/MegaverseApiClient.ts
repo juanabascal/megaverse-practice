@@ -1,6 +1,11 @@
 import { Config } from '../models/Config';
 import { HttpClient } from './HttpClient';
 import { NetworkError, ValidationError } from '../models/errors';
+import { Mintable, MintableType } from '../models/Mintable';
+
+const mintUrlMap: Record<MintableType, string> = {
+  [MintableType.Polyanet]: 'polyanets',
+};
 
 export class MegaverseApiClient {
   constructor(
@@ -8,17 +13,26 @@ export class MegaverseApiClient {
     private readonly httpClient: HttpClient
   ) {}
 
-  async mintPolyanet(row: number, column: number): Promise<void> {
-    const url = `${this.config.apiEndpoint}/polyanets`;
+  async mintAstralObject(astralObject: Mintable): Promise<void> {
+    const mintData = astralObject.getMintData();
+
+    const endpoint = mintUrlMap[astralObject.getType() as keyof typeof mintUrlMap];
+
+    if (!endpoint) {
+      throw new Error(`No mint endpoint defined for object type: ${astralObject.constructor.name}`);
+    }
+
+    const url = `${this.config.apiEndpoint}/${endpoint}`;
     const body = {
-      row,
-      column,
+      ...mintData,
       [this.config.userIdKey]: this.config.userId,
     };
 
     try {
       await this.httpClient.post(url, body);
-      console.log(`[MegaverseApiClient] Polyanet minted at (${row}, ${column})`);
+      console.log(
+        `[MegaverseApiClient] ${astralObject.getType()} minted at (${mintData.row}, ${mintData.column})`
+      );
     } catch (error) {
       if (error instanceof NetworkError && !error.retryable) {
         throw new ValidationError(`Failed to mint Polyanet: ${error.message}`);

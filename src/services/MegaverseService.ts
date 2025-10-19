@@ -1,6 +1,6 @@
-import { AstralObject } from '../models/AstralObject';
 import { MegaverseApiClient } from '../clients/MegaverseApiClient';
 import { MapService } from './MapService';
+import { isMintable, Mintable } from '../models/Mintable';
 
 export class MegaverseService {
   constructor(
@@ -11,21 +11,17 @@ export class MegaverseService {
   async createMegaverse(): Promise<void> {
     console.log('[MegaverseService] Starting megaverse creation');
     const astralObjects = await this.mapService.getGoal();
-    await this.mintAll(astralObjects);
+    const mintableObjects = astralObjects.filter((obj) => isMintable(obj));
+
+    await this.mintAll(mintableObjects as Mintable[]);
     console.log('[MegaverseService] Megaverse creation complete');
   }
 
-  async mintAll(objects: AstralObject[]): Promise<void> {
+  async mintAll(objects: Mintable[]): Promise<void> {
     console.log(`[MegaverseService] Starting minting process for ${objects.length} objects`);
 
     for (const obj of objects) {
-      const mintData = obj.getMintData();
-
-      if (mintData === null) {
-        continue;
-      }
-
-      await this.client.mintPolyanet(mintData.row, mintData.column);
+      await this.client.mintAstralObject(obj);
     }
 
     console.log('[MegaverseService] Minting process completed');

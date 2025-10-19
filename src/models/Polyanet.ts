@@ -1,12 +1,17 @@
 import { AstralObject } from './AstralObject';
-import { MintData } from '../clients/types';
+import { MintPolyanetData } from '../clients/types';
+import { MintableType, Mintable } from './Mintable';
 
-export class Polyanet extends AstralObject {
+export class Polyanet extends AstralObject implements Mintable {
   constructor(row: number, column: number) {
     super(row, column);
   }
 
-  getMintData(): MintData {
+  getType(): MintableType {
+    return MintableType.Polyanet;
+  }
+
+  getMintData(): MintPolyanetData {
     return {
       row: this.row,
       column: this.column,

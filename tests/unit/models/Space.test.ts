@@ -9,12 +9,6 @@ describe('Space', () => {
     expect(space.column).toBe(4);
   });
 
-  it('should return null for getMintData', () => {
-    const space = new Space(5, 7);
-
-    expect(space.getMintData()).toBeNull();
-  });
-
   it('should inherit position validation from AstralObject', () => {
     expect(() => new Space(-1, 5)).toThrow(ValidationError);
     expect(() => new Space(5, -1)).toThrow(ValidationError);
@@ -25,6 +19,5 @@ describe('Space', () => {
 
     expect(space.row).toBe(0);
     expect(space.column).toBe(0);
-    expect(space.getMintData()).toBeNull();
   });
 });

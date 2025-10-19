@@ -1,5 +1,4 @@
 import { ValidationError } from './errors';
-import { MintData } from '../clients/types';
 
 export abstract class AstralObject {
   readonly row: number;
@@ -17,6 +16,4 @@ export abstract class AstralObject {
     this.row = row;
     this.column = column;
   }
-
-  abstract getMintData(): MintData | null;
 }

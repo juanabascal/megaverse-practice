@@ -3,6 +3,7 @@ import { MegaverseApiClient } from '../../../src/clients/MegaverseApiClient';
 import { HttpClient } from '../../../src/clients/HttpClient';
 import { Config } from '../../../src/models/Config';
 import { NetworkError, ValidationError } from '../../../src/models/errors';
+import { Polyanet } from '../../../src/models/Polyanet';
 
 jest.mock('dotenv', () => ({
   config: jest.fn(),
@@ -19,7 +20,7 @@ describe('MegaverseApiClient', () => {
     jest.clearAllMocks();
     process.env = {
       ...originalEnv,
-      API_ENDPOINT: 'https://api.example.com',
+      API_ENDPOINT: 'https://api.example.com/api',
       USER_ID: 'test-user-123',
       USER_ID_KEY: 'userId',
     };
@@ -43,7 +44,7 @@ describe('MegaverseApiClient', () => {
       data: { message: 'Polyanet created successfully' },
     });
 
-    await client.mintPolyanet(5, 7);
+    await client.mintAstralObject(new Polyanet(5, 7));
 
     expect(mockHttpClient.post).toHaveBeenCalledWith('https://api.example.com/api/polyanets', {
       row: 5,
@@ -57,20 +58,20 @@ describe('MegaverseApiClient', () => {
       new NetworkError('HTTP 400: Invalid request parameters', 400, false)
     );
 
-    await expect(client.mintPolyanet(5, 7)).rejects.toThrow(ValidationError);
+    await expect(client.mintAstralObject(new Polyanet(5, 7))).rejects.toThrow(ValidationError);
   });
 
   it('should propagate retryable NetworkError', async () => {
     const error = new NetworkError('HTTP 429: Rate limit exceeded', 429, true);
     mockHttpClient.post.mockRejectedValue(error);
 
-    await expect(client.mintPolyanet(5, 7)).rejects.toThrow(NetworkError);
+    await expect(client.mintAstralObject(new Polyanet(5, 7))).rejects.toThrow(NetworkError);
   });
 
   it('should propagate server errors', async () => {
     const error = new NetworkError('HTTP 500: Internal server error', 500, true);
     mockHttpClient.post.mockRejectedValueOnce(error);
 
-    await expect(client.mintPolyanet(5, 7)).rejects.toThrow(NetworkError);
+    await expect(client.mintAstralObject(new Polyanet(5, 7))).rejects.toThrow(NetworkError);
   });
 });

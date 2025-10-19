@@ -8,3 +8,5 @@ export interface MintData {
   row: number;
   column: number;
 }
+
+export type MintPolyanetData = MintData;
