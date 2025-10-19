@@ -8,11 +8,13 @@
 **Organization**: Tasks are grouped by user story to enable independent implementation and testing of each story.
 
 ## Format: `[ID] [P?] [Story] Description`
+
 - **[P]**: Can run in parallel (different files, no dependencies)
 - **[Story]**: Which user story this task belongs to (e.g., US1, US2, US3)
 - Include exact file paths in descriptions
 
 ## Path Conventions
+
 - Single project: `src/`, `tests/` at repository root
 - Project uses TypeScript 5.9.3 with Node.js
 - Testing with Jest 30.2.0 and ts-jest 29.4.5
@@ -55,19 +57,19 @@
 
 **NOTE: Write these tests FIRST, ensure they FAIL before implementation**
 
-- [ ] T007 [P] [US1] Unit test for AstralObject validation in tests/unit/models/AstralObject.test.ts
-- [ ] T008 [P] [US1] Unit test for Space model in tests/unit/models/Space.test.ts
-- [ ] T009 [P] [US1] Unit test for Polyanet model in tests/unit/models/Polyanet.test.ts
-- [ ] T010 [P] [US1] Unit test for AstralObjectMapper factory in tests/unit/models/AstralObjectMapper.test.ts
+- [X] T007 [P] [US1] Unit test for AstralObject validation in tests/unit/models/AstralObject.test.ts
+- [X] T008 [P] [US1] Unit test for Space model in tests/unit/models/Space.test.ts
+- [X] T009 [P] [US1] Unit test for Polyanet model in tests/unit/models/Polyanet.test.ts
+- [X] T010 [P] [US1] Unit test for AstralObjectMapper factory in tests/unit/models/AstralObjectMapper.test.ts
 
 ### Implementation for User Story 1
 
-- [ ] T011 [US1] Verify AstralObject implements position validation (non-negative integers) in src/models/AstralObject.ts
-- [ ] T012 [US1] Verify Space.getMintData() returns null in src/models/Space.ts
-- [ ] T013 [US1] Verify Polyanet.getMintData() returns {row, column} in src/models/Polyanet.ts
-- [ ] T014 [US1] Verify AstralObjectMapper maps "SPACE" and "POLYANET" identifiers in src/models/AstralObjectMapper.ts
-- [ ] T015 [US1] Add error handling for unknown identifiers in AstralObjectMapper in src/models/AstralObjectMapper.ts
-- [ ] T016 [US1] Add logging for object creation in AstralObjectMapper in src/models/AstralObjectMapper.ts
+- [X] T011 [US1] Verify AstralObject implements position validation (non-negative integers) in src/models/AstralObject.ts
+- [X] T012 [US1] Verify Space.getMintData() returns null in src/models/Space.ts
+- [X] T013 [US1] Verify Polyanet.getMintData() returns {row, column} in src/models/Polyanet.ts
+- [X] T014 [US1] Verify AstralObjectMapper maps "SPACE" and "POLYANET" identifiers in src/models/AstralObjectMapper.ts
+- [X] T015 [US1] Add error handling for unknown identifiers in AstralObjectMapper in src/models/AstralObjectMapper.ts
+- [X] T016 [US1] Add logging for object creation in AstralObjectMapper in src/models/AstralObjectMapper.ts
 
 **Checkpoint**: At this point, map data can be fully parsed into domain objects independently
 
@@ -129,7 +131,6 @@
 
 **Purpose**: Improvements that affect multiple user stories or enhance overall quality
 
-- [ ] T037 [P] Add JSDoc comments to all public methods in src/models/, src/services/, src/clients/
 - [ ] T038 [P] Run ESLint and fix any issues across all new files
 - [ ] T039 [P] Run Prettier and format all new TypeScript files
 - [ ] T040 [P] Verify all new code follows TypeScript strict mode
@@ -168,21 +169,26 @@
 ### Parallel Opportunities
 
 #### Setup Phase (Phase 1)
+
 - T001 and T002 can run in parallel (different files)
 
 #### Foundational Phase (Phase 2)
+
 - T003, T004, T005 can run in parallel (AstralObject, Space, Polyanet)
 - T006 depends on T003-T005 completion
 
 #### User Story 1 Tests
+
 - T007, T008, T009, T010 can all run in parallel
 
 #### User Story 2 Implementation
+
 - T020 (MegaverseApiClient) and T026 (MegaverseService) can start in parallel
 - T021-T025 are sequential within MegaverseApiClient
 - T027-T029 are sequential within MegaverseService
 
 #### Polish Phase (Phase 6)
+
 - T037, T038, T039, T040 can all run in parallel (different concerns)
 
 ---
@@ -252,6 +258,7 @@ With multiple developers:
 - **Total**: 44 tasks
 
 ### Parallel Opportunities
+
 - Phase 1: 2 tasks can run in parallel (100%)
 - Phase 2: 3 out of 4 tasks can run in parallel (75%)
 - User Story 1 Tests: 4 tests can run in parallel (100%)

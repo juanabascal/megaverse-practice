@@ -3,3 +3,8 @@ export interface HttpResponse<T> {
   data: T;
   headers?: Record<string, string>;
 }
+
+export interface MintData {
+  row: number;
+  column: number;
+}

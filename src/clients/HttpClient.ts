@@ -24,6 +24,7 @@ export class HttpClient {
           const isRetryable = this.isRetryableError(response.status);
           // eslint-disable-next-line @typescript-eslint/no-explicit-any
           const errorMessage = (data as any)?.error || 'Request failed';
+          console.error(`[HttpClient] Error response: ${response.status} - ${errorMessage}`, data);
           throw new NetworkError(
             `HTTP ${response.status}: ${errorMessage}`,
             response.status,
@@ -42,6 +43,59 @@ export class HttpClient {
           throw error;
         }
 
+        console.error('[HttpClient] Network/fetch error:', error);
+        throw new NetworkError(
+          error instanceof Error ? error.message : 'Network error',
+          undefined,
+          true
+        );
+      }
+    });
+  }
+
+  async post<T>(url: string, body: unknown): Promise<HttpResponse<T>> {
+    return this.retryWithBackoff(async () => {
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), this.timeout);
+
+      try {
+        const response = await fetch(url, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify(body),
+          signal: controller.signal,
+        });
+
+        clearTimeout(timeoutId);
+
+        const data = await response.json();
+
+        if (!response.ok) {
+          const isRetryable = this.isRetryableError(response.status);
+          // eslint-disable-next-line @typescript-eslint/no-explicit-any
+          const errorMessage = (data as any)?.error || 'Request failed';
+          console.error(`[HttpClient] Error response: ${response.status} - ${errorMessage}`, data);
+          throw new NetworkError(
+            `HTTP ${response.status}: ${errorMessage}`,
+            response.status,
+            isRetryable
+          );
+        }
+
+        return {
+          status: response.status,
+          data: data as T,
+        };
+      } catch (error) {
+        clearTimeout(timeoutId);
+
+        if (error instanceof NetworkError) {
+          throw error;
+        }
+
+        console.error('[HttpClient] Network/fetch error:', error);
         throw new NetworkError(
           error instanceof Error ? error.message : 'Network error',
           undefined,
@@ -65,14 +119,17 @@ export class HttpClient {
         lastError = error;
 
         if (!error.retryable) {
+          console.error(`[HttpClient] Non-retryable error:`, error.message);
           throw error;
         }
 
         if (attempt === this.maxRetries) {
+          console.error(`[HttpClient] Max retries exceeded:`, error.message);
           throw error;
         }
 
         const delay = this.baseDelay * Math.pow(2, attempt);
+        console.error(`[HttpClient] Error (will retry): ${error.message}`);
         console.log(
           `[HttpClient] Retrying request (attempt ${attempt + 2}/${this.maxRetries + 1}) after ${delay}ms`
         );
