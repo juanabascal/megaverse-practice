@@ -10,3 +10,11 @@ export interface MintData {
 }
 
 export type MintPolyanetData = MintData;
+
+export interface SoloonMintData extends MintData {
+  color: string;
+}
+
+export interface ComethMintData extends MintData {
+  direction: string;
+}

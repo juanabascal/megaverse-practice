@@ -5,6 +5,8 @@ import { Mintable, MintableType } from '../models/Mintable';
 
 const mintUrlMap: Record<MintableType, string> = {
   [MintableType.Polyanet]: 'polyanets',
+  [MintableType.Soloon]: 'soloons',
+  [MintableType.Cometh]: 'comeths',
 };
 
 export class MegaverseApiClient {

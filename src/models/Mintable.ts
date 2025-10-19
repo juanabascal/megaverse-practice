@@ -3,6 +3,8 @@ import { AstralObject } from './AstralObject';
 
 export enum MintableType {
   Polyanet = 'POLYANET',
+  Soloon = 'SOLOON',
+  Cometh = 'Cometh',
 }
 
 export interface Mintable {
